@@ -80,3 +80,5 @@ While suited for prototype development, pyDMQMC can have parallel performance th
 # AI Usage Disclosure
 
 Generative AI was used to assist in writing docstrings when porting functions from the original set of scripts, as many of these functions lacked documentation and used shortened variable names. The stated purpose of each function was verified against its actual behavior and the inferred meaning of variable names judged on context. Generative AI also assisted with refactoring, most notably the overhaul to parallel domain decomposition. The regression test suite was used to verify correctness, and while changing the parallel implementation did technically break the tests, the degree to which answers changed (and the subsequent updates to the test suite) were handled by human hand. Generative AI was not used in the creation of this article.
+
+# References
