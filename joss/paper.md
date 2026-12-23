@@ -61,7 +61,7 @@ pyDMQMC is designed to be used by novice programmers who are also new to DMQMC m
 ![Structure of the pyDMQMC library. Modules and submodules are blue rectangles, while parent and child classes are green ellipses.\label{fig:inheritance}](pydmqmc_structure.png)
 
 pyDMQMC relies heavily on class inheritance in order to ease the implementation of new algorithm variants: developers can start with an existing
-class and selectively overwrite methods of their choosing in order to adjust the algorithm. Figure \autoref{fig:inheritance} shows the class inheritance structure used by the submodules within pyDMQMC. 
+class and selectively overwrite methods of their choosing in order to adjust the algorithm. \autoref{fig:inheritance} shows the class inheritance structure used by the submodules within pyDMQMC. 
 
 Users primarily interact with the `systems` and `methods` submodules and therefore (grand)children of the `System` and `Method` parent classes. As the name suggests, classes in the `systems` submodules allow the user to specify the nature of the many-electron system being investigated. More practically, the various child classes correspond to the file formats that may be read in by pyDMQMC. The `methods` submodule contains parent classes for applying a numerical method to a loaded `System`. These parent classes represent the two main approaches currently implement in pyDMQMC: `Analytic` methods such as FCI and `Iterative` methods such as the DMQMC family. Finally, the `report` and `utils` submodules respectively contain tools for calculating derived values (such as expectation values) and other commonly used functions. In the interests of both open source accessibility and user education, the pyDMQMC documentation provides a short primer on object-oriented programming in its quickstart guide.
 
@@ -75,7 +75,7 @@ This code is being developed as part of a current, federally funded research eff
 
 ![Average walltime (in seconds) across 10 runs of pyDMQMC and HANDE on a 200 determinant system for varying numbers of cores.\label{fig:performance}](timing_strict-eigenvalues-sto3g-str-h6.png)
 
-While suited for prototype development, pyDMQMC can have parallel performance that matches that of HANDE for moderately sized systems when numba and mpi4py support are included as shown in Figure \autoref{fig:performance}. This figure shows the average walltime in seconds for both codes across 10 runs on the same 200 determinant system. The pyDMQMC library maintains similar performance to HANDE up to 16 cores for this particular problem. This performance allows pyDMQMC to be a useful platform for testing new methods and approaches on scientifically viable systems of moderate size.
+While suited for prototype development, pyDMQMC can have parallel performance that matches that of HANDE for moderately sized systems when numba and mpi4py support are included as shown in \autoref{fig:performance}. This figure shows the average walltime in seconds for both codes across 10 runs on the same 200 determinant system. The pyDMQMC library maintains similar performance to HANDE up to 16 cores for this particular problem. This performance allows pyDMQMC to be a useful platform for testing new methods and approaches on scientifically viable systems of moderate size.
 
 # AI Usage Disclosure
 
