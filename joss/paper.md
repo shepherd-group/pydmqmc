@@ -58,7 +58,7 @@ The release of such a Python library is part of a trend within computational che
 
 pyDMQMC is designed to be used by novice programmers who are also new to DMQMC methods. Its goal is to encourage users to assemble intuitively-readable scripts from its library of components. This not only cuts down on executable size but also has the pedagogical benefit of providing more explicit insight into the basic structure computational algorithms. pyDMQMC uses NumPy arrays for data storage and can save outputs in a range of widely used formats (CSV, TXT, or raw NumPy binaries). Data can either be manipulated in the same script which generated it or saved for later use.
 
-![Structure of the pyDMQMC library. Modules and submodules are blue rectangles, while parent and child classes are green ellipses.\label{fig:inheritance}](pydqmc-structure.png)
+![Structure of the pyDMQMC library. Modules and submodules are blue rectangles, while parent and child classes are green ellipses.\label{fig:inheritance}](pydqmc_structure.png)
 
 pyDMQMC relies heavily on class inheritance in order to ease the implementation of new algorithm variants: developers can start with an existing
 class and selectively overwrite methods of their choosing in order to adjust the algorithm. Figure \autoref(fig:inheritance) shows the class inheritance structure used by the submodules within pyDMQMC. 
