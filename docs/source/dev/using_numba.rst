@@ -38,7 +38,7 @@ It cannot modify the state of the class (i.e. update class attributes). Because 
 be applied to static methods (item 2), this necessarily implies item 1, but we separate them out
 conceptually in this order for the sake of this guide.
 
-Throughout this guide, we'll be using :class:`pydmqmc.methods.AsymmetricBlochDMQMC` as a case study.
+Throughout this guide, we'll be using a hypothetical version of :class:`pydmqmc.methods.AsymmetricBlochDMQMC` as a case study.
 We'll present code blocks that don't reflect the current state of the source code, but rather
 demonstrate the logic *behind* :class:`~pydmqmc.methods.AsymmetricBlochDMQMC`'s current form.
 

@@ -10,3 +10,4 @@ Developer Guide
     new_systems
     new_methods
     using_numba
+    supporting_parallel
