@@ -3,29 +3,29 @@
 Quickstart Guide
 ================
 
-This guide will get you started using the pydmqmc library to write your own scripts.
+This guide will get you started using the pyDMQMC library to write your own scripts.
 If you already feel comfortable with object oriented programming in Python,
 you can jump to :ref:`use-in-scripts`. Otherwise, this guide will introduce you to
-the design philosophy that pydmqmc is built around.
+the design philosophy that pyDMQMC is built around.
 
 
-The Structure of pydmqmc
+The Structure of pyDMQMC
 ------------------------
 
-The pydmqmc module contains several "submodules" or "sublibraries"
+The pyDMQMC module contains several "submodules" or "sublibraries"
 each dedicated to a different aspect of a simulation or calculation.
 The two most important are the :ref:`System submodule<ref-systems>`,
 which is used to define the system being studied, and the 
 :ref:`Method submodule<ref-methods>`, which defines the calculation
 to be executed. You will need elements of both submodules to complete
-a pydmqmc calculation. Details about which systems and methods are supported
+a pyDMQMC calculation. Details about which systems and methods are supported
 are detailed in the respective documentation for each submodule.
 In particular, note that Methods come in two flavors: Analytic and Iterative.
 
 There is also a :ref:`utility submodule<api-utils>` that contains
 functions used by the Systems and Methods submodules. These are available
 for your own use if you desire, but direct invocation of these functions
-is not necessary for most pydmqmc applications.
+is not necessary for most pyDMQMC applications.
 
 
 .. _oop-primer:
@@ -33,7 +33,7 @@ is not necessary for most pydmqmc applications.
 Primer on Object Oriented Programming
 -------------------------------------
 
-The pydmqmc library relies heavily on object oriented programming,
+The pyDMQMC library relies heavily on object oriented programming,
 a programming paradigm where code is organized into **objects.**
 These abstract objects have data associated with them (called **attributes**)
 as well as functions that operate on that data (called **methods**).
@@ -42,7 +42,7 @@ focused on data (where it is stored, how it can be interacted with, etc).
 
 Objects have an associated **type** that defines its attributes and methods.
 Some types are inherent to Python, such as integers and lists. Others may
-be provided by libraries such as pydmqmc in the form of **classes**.
+be provided by libraries such as pyDMQMC in the form of **classes**.
 The :ref:`Systems<ref-systems>` and :ref:`Methods<ref-methods>`
 submodules provide many such classes; for example,
 we can import the :class:`~pydmqmc.systems.Integral` class from the
@@ -102,13 +102,13 @@ that aren't intended to be used as standalone objects but instead only exist for
 of class inheritance. Base classes ensure that all **child classes** have a common set of
 attributes and methods.
 
-The pydmqmc library makes extensive use of classes and object oriented programming in order
+The pyDMQMC library makes extensive use of classes and object oriented programming in order
 to fulfill its :ref:`dev-philosophy`. In particular, you'll make heavy use of methods
 in your scripts, as shown in the next section.
 
 .. _use-in-scripts:
 
-Using pydmqmc
+Using pyDMQMC
 -------------
 
 Let's put together a script that runs a density-matrix quantum Monte Carlo (DMQMC)
@@ -189,7 +189,7 @@ it's attributes, like its input file?
 
 The short answer is **no**. Each System object represents a unique physical system;
 changing even one property would mean it is now a new physical system. Therefore,
-pydmqmc requires that you make a new object to represent this new system.
+pyDMQMC requires that you make a new object to represent this new system.
 
 For example, the proper way to create systems with multiple input files would be the following:
 
@@ -348,7 +348,7 @@ to the method's constructor:
         shift_by_rows=False
     )
 
-Note that pydmqmc uses MPI (and it's Python interface, 
+Note that pyDMQMC uses MPI (and it's Python interface,
 `mpi4py <https://mpi4py.readthedocs.io/en/stable/>`_) for parallelism.
 To run a script with e.g. four processes, you must use the following on the command line:
 
@@ -363,7 +363,7 @@ All information about what classes and their methods require as parameters is av
 in the :ref:`api-reference`. That said, sometimes it is useful to look at the source code
 to "see the math in action," particularly when learning methods like DMQMC for the first time.
 
-Because of pydmqmc's reliance on class inheritance for its :ref:`dev-philosophy`,
+Because of pyDMQMC's reliance on class inheritance for its :ref:`dev-philosophy`,
 its commitment to a flexible choice of integration methods, and
 :ref:`use of Numba<dev-numba>` for better performance, the core elements of an 
 :ref:`Iterative method <methods-iterative>`

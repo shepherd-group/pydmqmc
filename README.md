@@ -4,15 +4,15 @@
 [![Documentation Status](https://readthedocs.org/projects/pydmqmc/badge/?version=latest)](https://pydmqmc.readthedocs.io/en/latest/?badge=latest)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19614801.svg)](https://doi.org/10.5281/zenodo.19614801)
 
-# pydmqmc
+# pyDMQMC
 
-The `pydmqmc` package let’s you quickly assemble finite-temperature many-electron calculations. It serves as library with which your own scripts can be written and executed.
+The `pyDMQMC` package let’s you quickly assemble finite-temperature many-electron calculations. It serves as library with which your own scripts can be written and executed.
 
-`pydmqmc` was inspired by the [HANDE](https://github.com/hande-qmc/hande) code.
+`pyDMQMC` was inspired by the [HANDE](https://github.com/hande-qmc/hande) code.
 
 ## Installation
 
-The `pydmqmc` package is available via PyPI:
+The `pyDMQMC` package is available via PyPI:
 
 ``` bash
 pip install pydmqmc
@@ -35,9 +35,9 @@ Next, set up a Python environment. If you use Conda to manage your Python enviro
 conda env create -f environment.yml
 ```
 
-If you prefer to build with pip, you can skip to building `pydmqmc` and all dependencies should be installed automatically.
+If you prefer to build with pip, you can skip to building `pyDMQMC` and all dependencies should be installed automatically.
 
-The final step is to build the `pydmqmc` Python package. Since this project is in early development,
+The final step is to build the `pyDMQMC` Python package. Since this project is in early development,
 it's advisable to build with the `--editable` or `-e` flag:
 
 ```bash
@@ -82,7 +82,7 @@ The documentation will then be available in `pydmqmc/docs/build/html`.
 Open `pydmqmc/docs/build/html/index.html` to browse the
 documentation like a webpage!
 
-Navigate to the Quickstart page to get started with `pydmqmc`!
+Navigate to the Quickstart page to get started with `pyDMQMC`!
 
 ## Citing this software
 
@@ -95,10 +95,10 @@ Depending on the methods used in your work, please also cite the following metho
 
 ## Developer Notes
 
-Please be advised that `pydmqmc` is in a alpha release state and is still being
+Please be advised that `pyDMQMC` is in a alpha release state and is still being
 actively developed. Some features may be missing and the API is subject to change.
 You are welcome to submit comments and requests to the lead developer (Claire Kopenhafer, kopenhaf@msu.edu),
-ideally as issues on the `pydmqmc` GitHub page (though Slack and email messages also work).
+ideally as issues on the `pyDMQMC` GitHub page (though Slack and email messages also work).
 
 The following are notes from Claire about unfinished work, future planned work, and possible changes.
 
@@ -118,4 +118,4 @@ verification.
 
 ### Possible API Changes
 
-* The `Method` categories `Iterative` and `Analytic` represent a false dichotomy. `Analytic` may become `Direct`, or `Iterative` could become `Stochastic`. It depends on what other `Method` types get added to `pydmqmc`.
+* The `Method` categories `Iterative` and `Analytic` represent a false dichotomy. `Analytic` may become `Direct`, or `Iterative` could become `Stochastic`. It depends on what other `Method` types get added to `pyDMQMC`.

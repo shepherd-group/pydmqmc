@@ -5,7 +5,7 @@ Using Numba to Accelerate Methods
 
 This is a guide to using `Numba's <https://numba.pydata.org/>`_ just in time (JIT) compiler within pydmqmc.
 
-Most of pydmqmc's computational complexity is found within the ``run()`` method
+Most of pyDMQMC's computational complexity is found within the ``run()`` method
 of the various :ref:`Methods<ref-methods>`. After all, this is the function
 that performs the actual model calculation, whether it is iterative or analytic.
 

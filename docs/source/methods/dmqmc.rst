@@ -24,11 +24,11 @@ determined by the Hamiltonian and current state of the density matrix as sampled
 
 The relationship :math:`\partial\hat{\rho}/\partial\beta` between the density matrix and the inverse
 temperature can be constrained by either the symmetric or asymmetric Bloch equations. Both approaches
-are defined by their own classes in pydmqmc: :class:`~pydmqmc.methods.SymmetricBlochDMQMC` and
+are defined by their own classes in pyDMQMC: :class:`~pydmqmc.methods.SymmetricBlochDMQMC` and
 :class:`~pydmqmc.methods.AsymmetricBlochDMQMC`. The way to use these classes is the same and will be
 covered below.
 
-The pydmqmc library also offers Interaction Picture DMQMC (IP-DMQMC) :footcite:`Malone2015`.
+The pyDMQMC library also offers Interaction Picture DMQMC (IP-DMQMC) :footcite:`Malone2015`.
 As the name suggests, in this variation the density matrix :math:`\hat{\rho}` is sampled in the interaction picture.
 This improves sampling---and statistical accuracy--for weakly correlated systems.
 The :class:`~pydmqmc.methods.InteractionPictureDMQMC` class enables use of IP-DMQMC.

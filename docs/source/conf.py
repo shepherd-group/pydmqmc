@@ -7,7 +7,7 @@
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
 from datetime import datetime
-project = 'pydmqmc'
+project = 'pyDMQMC'
 author = 'Claire Kopenhafer, William Van Benschoten, James J Shepherd'
 current_year = datetime.today().strftime("%Y")
 copyright = f'2021-{current_year}, {author}'

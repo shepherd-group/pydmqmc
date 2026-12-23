@@ -64,7 +64,7 @@ All utility functions will be available in your code as ``utils.function_name``.
 
 .. note::
     These imports (``from .system`` and ``from ..``) mean
-    we are importing from files rather than the ``pydmqmc`` library. The former imports
+    we are importing from files rather than the ``pyDMQMC`` library. The former imports
     from the ``system.py`` file in the same directory as the file we are editing 
     while the latter imports the ``utils`` folder from the directory above our current one.
     Importing directly from files and directories like this instead of 
@@ -274,7 +274,7 @@ presence of a ``generate_hamiltonian`` method if the ``hamiltonian`` attribute i
 Adding Your Class to the Package
 --------------------------------
 
-Now that your class has been created, its time to add it to pydmqmc!
+Now that your class has been created, its time to add it to pyDMQMC!
 
 Open the file ``src/pydmqmc/systems/__init__.py``. This is the file
 that defines what get included when you run ``import pydmqmc.systems``.
@@ -286,7 +286,7 @@ the file it lives in. For example:
 
     from .demo import Demo
 
-If you installed pydmqmc in :ref:`editable mode<build-source>`,
+If you installed pyDMQMC in :ref:`editable mode<build-source>`,
 the new ``Demo`` class will be available instantly. If not,
 you'll need to reinstall pydmqmc.
 
@@ -305,8 +305,8 @@ keep their code clean. This improves readability for all developers
 on a project---including your future self. Linting focuses on the quality of
 your code itself while formatting fixes the visual style of the source code.
 
-The pydmqmc library uses `Ruff`_ for both linting and formatting.
-From the top level directory of the pydmqmc package, run:
+The pyDMQMC library uses `Ruff`_ for both linting and formatting.
+From the top level directory of the pyDMQMC package, run:
 
 .. _Ruff: https://docs.astral.sh/ruff/
 
@@ -343,7 +343,7 @@ Documenting Your Class
 
 Software is worth more if its documented! There are a few places you should
 document your new system class to make it more accessible to future users.
-The pydmqmc documentation is written using `reStructuredText`_.
+The pyDMQMC documentation is written using `reStructuredText`_.
 You can always view your newly created documentation by :ref:`build-docs`.
 
 .. _reStructuredText: https://www.sphinx-doc.org/en/master/usage/restructuredtext/basics.html

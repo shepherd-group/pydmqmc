@@ -202,7 +202,7 @@ to see which keys are currently registered:
 
 .. code-block:: python
 
-    >>> from pydmqmc import report_registry
+    >>> from pyDMQMC import report_registry
     >>> report_registry.keys()
     dict_keys(['trace', 'energy numerator', 'energy expectation', ... ])
 

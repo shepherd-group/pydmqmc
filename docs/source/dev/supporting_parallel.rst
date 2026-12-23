@@ -3,17 +3,17 @@
 Using MPI to Parallelize Methods
 ================================
 
-In addition to :ref:`Numba<dev-numba>`, pydmqmc's :ref:`Methods<ref-methods>`
+In addition to :ref:`Numba<dev-numba>`, pyDMQMC's :ref:`Methods<ref-methods>`
 can be accelerated by adding optional support for mutliple CPU cores.
 This is accomplished using the MPI standard and the `mpi4py <https://mpi4py.readthedocs.io/en/stable/mpi4py.html>`_ library.
 
 MPI support must be be implemented on a per-Method basis, much like Numba support.
-To facilitate this, pydmqmc offers the :class:`~pydmqmc.utils.ParallelHelper` class. 
+To facilitate this, pyDMQMC offers the :class:`~pydmqmc.utils.ParallelHelper` class.
 This class contains many useful methods that will help you distribute the rows of a matrix among multiple cores.
 It's advisable to use the :class:`~pydmqmc.utils.ParallelHelper` when possible to avoid direct usage of mpi4py,
 as mpi4py is not very beginner-friendly.
 
-If you're adding a new Method to pydmqmc, it's best to first
+If you're adding a new Method to pyDMQMC, it's best to first
 write the method for serial (single process) execution. Then, once you're sure your code is correct,
 you can return to this guide to see how to use the :class:`~pydmqmc.utils.ParallelHelper`.
 
@@ -26,7 +26,7 @@ The MPI standard allows a computational workload to be split among multiple CPU 
 You can think of these ranks as independent workers who mostly work on their own but occasionally come together
 to share and collate individual results. The total number of ranks involved is referred to as the "size" of the MPI instance.
 
-The pydmqmc :class:`~pydmqmc.utils.ParallelHelper` assumes each rank will "own" part of a larger matrix, as
+The pyDMQMC :class:`~pydmqmc.utils.ParallelHelper` assumes each rank will "own" part of a larger matrix, as
 diagramed below. In this example, a 4x4 matrix is split among two ranks (implying a size of 2). Like many things
 in Python, these ranks are enumerated starting from zero.
 

@@ -3,19 +3,19 @@
 Design Philosophy
 =================
 
-If you want to extend the functionality of pydmqmc, perhaps by adding support for
+If you want to extend the functionality of pyDMQMC, perhaps by adding support for
 new :ref:`Systems <ref-systems>` or :ref:`Methods <ref-methods>`, there are a few
-key design choices that you should keep in mind. These elements of pydmqmc's
+key design choices that you should keep in mind. These elements of pyDMQMC's
 design philosophy are summarized in the following section and explained in
 more detail below.
 Implementation discussions are kept at a high level; for concrete details on how
 to implement your own classes see the :ref:`dev-new-systems` and :ref:`dev-new-methods`
 documentation.
 
-Note that pydmqmc uses the object oriented programming design paradigm. If you are
+Note that pyDMQMC uses the object oriented programming design paradigm. If you are
 unfamiliar with object oriented programming, check out the :ref:`oop-primer`.
 
-Overview: Design Principles of pydmqmc
+Overview: Design Principles of pyDMQMC
 --------------------------------------
 
     1. :ref:`abstraction`: significant functionality should be implemented once and then reused.
@@ -42,7 +42,7 @@ if someone uncovers a bug or wants to implement a new feature, good abstraction
 means we only have to update the source code once. We don't have to
 track down every instance of the same functionality and make sure they're all updated.
 
-In order to achieve good abstraction, pydmqmc makes heavy use of **class inheritance.**
+In order to achieve good abstraction, pyDMQMC makes heavy use of **class inheritance.**
 For instance, the :class:`~pydmqmc.methods.Method` class implements a very minimal
 :meth:`~pydmqmc.methods.Method.run` method. This method ensures that 
 :meth:`~pydmqmc.methods.Method.run` is only called once per Method object.
@@ -57,7 +57,7 @@ if you find yourself duplicating functionality already present in an existing cl
 consider abstracting it to a shared base class or making your new class the child of
 the existing one. Note that Python classes can inherit from multiple classes!
 
-You'll see more detailed examples of how to work with pydmqmc's class inheritance
+You'll see more detailed examples of how to work with pyDMQMC's class inheritance
 in the :ref:`dev-new-systems` and :ref:`dev-new-methods` documentation.
 
 
@@ -66,7 +66,7 @@ in the :ref:`dev-new-systems` and :ref:`dev-new-methods` documentation.
 Maximize Interoperability
 -------------------------
 
-The Systems and Methods in pydmqmc should be written such that any System can be used
+The Systems and Methods in pyDMQMC should be written such that any System can be used
 with any Method, provided the user has supplied enough information. Any restrictions
 should be handled with errors.
 
@@ -90,7 +90,7 @@ design principle.
 Base Classes as Templates
 -------------------------
 
-The base classes of pydmqmc don't just allow us to :ref:`abstraction`;
+The base classes of pyDMQMC don't just allow us to :ref:`abstraction`;
 the attributes of a base class serve as a template showing what quantities a 
 System or Method object can expect to have defined.
 
@@ -135,7 +135,7 @@ and :ref:`dev-new-methods` documentation.
 System Objects are Static
 -------------------------
 
-The pydmqmc library is written so that every unique physical system is represented
+The pyDMQMC library is written so that every unique physical system is represented
 by its own :class:`~pydmqmc.systems.System` object. If you want to work with a new
 or slightly modified system, you will need to create a new object.
 This behavior can be relied on by Methods, which do not allow users to accidentally
@@ -177,19 +177,19 @@ What does this mean for developers? Take a look at that error message again:
 "property 'n_electrons' of 'MatrixHamiltonian' object has no setter." Objects
 will often have methods known as **getters** and **setters**. These names
 refer to the method's purpose: getters will retrieve the current value of an
-attribute while setters will update it. **The pydmqmc library does not
+attribute while setters will update it. **The pyDMQMC library does not
 define setter methods for individual attributes.** Attributes can instead
 only be set at initialization or through methods like the
 :class:`~pydmqmc.methods.Iterative` class's :meth:`~pydmqmc.methods.Iterative.setup`
 which perform multiple tasks.
 
-This design choice means that pydmqmc uses code to enforce a particular philosophy
+This design choice means that pyDMQMC uses code to enforce a particular philosophy
 about the physical systems it works with: if a system changes one of its attributes
-(such as the total number of electrons) it is now a *different* system. In pydmqmc,
+(such as the total number of electrons) it is now a *different* system. In pyDMQMC,
 this new, different system must be represented by a new, different object
 (``sys2`` in our example).
 
-In more detail, pydmqmc is able to enforce a "no setters" design by making all
+In more detail, pyDMQMC is able to enforce a "no setters" design by making all
 attributes **private** internally. Access to these private attributes is mediated
 by public getters. Using the :attr:`~pydmqmc.systems.MatrixHamiltonian.n_electrons`
 example again, if you look at the source code for :class:`~pydmqmc.systems.MatrixHamiltonian`
@@ -205,7 +205,7 @@ Public access is defined through a special method in the base
         return self._nel
 
 The special ``@property`` decorator means that the ``n_electrons`` method is a 
-getter. To a pydmqmc user, this method functions like an attribute named ``n_electrons``
+getter. To a pyDMQMC user, this method functions like an attribute named ``n_electrons``
 (and will even show up in the :ref:`api-reference` as attribute).
 Note that these ``@property`` getter methods enforce what *private* attribute names
 should be used by child classes as part of the :ref:`templating` philosophy!
@@ -242,7 +242,7 @@ This will produce the following output:
     Initial electrons: 10
     Current electrons: 20
 
-This produces a situation that pydmqmc is explicitly trying to *avoid*; 
+This produces a situation that pyDMQMC is explicitly trying to *avoid*;
 a system that can be modified after creation.
 
 Confused? Overwhelmed? Don't know what this means for writing your own classes?

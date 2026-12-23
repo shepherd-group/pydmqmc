@@ -9,7 +9,7 @@ read the :ref:`dev-philosophy` first.
 
 .. note:: 
     The word "method" has two meanings in this guide. When written with a capitalized
-    M ("Method"), we're referring to a class in the pydmqmc package that performs
+    M ("Method"), we're referring to a class in the pyDMQMC package that performs
     a particular calculation. When written with a lowercase m ("method"), we're
     referencing part of :ref:`objected oriented programming <oop-primer>`; that is,
     a function that belongs to a particular class. In short, Methods have methods!
@@ -19,7 +19,7 @@ read the :ref:`dev-philosophy` first.
 Analytic vs Iterative: What Type is Your Method?
 ------------------------------------------------
 
-The first step to adding a new Method to pydmqmc is to decide whether is should be
+The first step to adding a new Method to pyDMQMC is to decide whether is should be
 Analytic or Iterative, as this choice has significant consequences for the structure
 of your Method and which steps you should follow. Analytic Methods are for calculations
 that can be performed directly; for example, the :class:`~pydmqmc.methods.FullConfigurationInteraction`
@@ -54,7 +54,7 @@ You must import the appropriate base class for your `Method type <what-method-ty
 For an Iterative Method, this is :class:`pydmqmc.methods.Iterative`
 and for an Analytic Method this is :class:`pydmqmc.methods.Analytic`.
 In this guide, we are creating an Iterative Method. In addition to importing
-the appropriate Method base class, there are a few other standard pydmqmc elements
+the appropriate Method base class, there are a few other standard pyDMQMC elements
 we'll wish to reference as well:
 
 .. code-block:: python
@@ -66,7 +66,7 @@ we'll wish to reference as well:
 
 .. note::
     These imports (``from .method`` and ``from ..utils``) mean
-    we are importing from files rather than the ``pydmqmc`` library. The former imports
+    we are importing from files rather than the ``pyDMQMC`` library. The former imports
     from the ``method.py`` file in the same directory as the file we are editing 
     while the latter imports the ``utils`` folder from the directory above our current one.
     Importing directly from files and directories like this instead of 
@@ -249,7 +249,7 @@ in our calculation, we chose to make it a private variable and therefore inacces
 to the user; however, it would still be good for the user to be able to *see* the value
 of the density matrix even if they shouldn't be able to edit it.
 
-To let users (or other parts of pydmqmc, for that matter) access the value of class variables
+To let users (or other parts of pyDMQMC, for that matter) access the value of class variables
 without editing them, we must define **properties**. Properties are very simple methods that
 just return the value of a private variable:
 
@@ -353,7 +353,7 @@ Analytic or Iterative Method.
 Analytic Methods
 ****************
 
-There is currently no expectation across pydmqmc for what Analytic ``run`` methods
+There is currently no expectation across pyDMQMC for what Analytic ``run`` methods
 should look like. Perform your calculation as needed, remembering to save any important
 data to private attributes with a :ref:`property function <step-props>`!
 
@@ -589,7 +589,7 @@ use of :func:`pydmqmc.utils.save_array`.
 Adding Your Class to the Package
 --------------------------------
 
-Now that your class has been created, its time to add it to pydmqmc!
+Now that your class has been created, its time to add it to pyDMQMC!
 
 Open the file ``src/pydmqmc/methods/__init__.py``. This is the file
 that defines what get included when you run ``import pydmqmc.methods``.
@@ -601,7 +601,7 @@ the file it lives in. For example:
 
     from .demo import Demo
 
-If you installed pydmqmc in :ref:`editable mode <build-source>`,
+If you installed pyDMQMC in :ref:`editable mode <build-source>`,
 the new ``Demo`` class will be available instantly. If not,
 you'll need to reinstall pydmqmc.
 
@@ -620,8 +620,8 @@ keep their code clean. This improves readability for all developers
 on a project---including your future self. Linting focuses on the quality of
 your code itself while formatting fixes the visual style of the source code.
 
-The pydmqmc library uses `Ruff`_ for both linting and formatting.
-From the top level directory of the pydmqmc package, run:
+The pyDMQMC library uses `Ruff`_ for both linting and formatting.
+From the top level directory of the pyDMQMC package, run:
 
 .. _Ruff: https://docs.astral.sh/ruff/
 
@@ -658,7 +658,7 @@ Documenting Your Class
 
 Software is worth more if its documented! There are a few places you should
 document your new Method class to make it more accessible to future users.
-The pydmqmc documentation is written using `reStructuredText`_.
+The pyDMQMC documentation is written using `reStructuredText`_.
 You can always view your newly created documentation by :ref:`build-docs`.
 
 .. _reStructuredText: https://www.sphinx-doc.org/en/master/usage/restructuredtext/basics.html
@@ -693,14 +693,14 @@ for :ref:`methods-dmqmc` for a great example to follow!
     Introduction
     ------------
 
-    The Demo Method is for demonstrating the structure of a new pydmqmc Method.
+    The Demo Method is for demonstrating the structure of a new pyDMQMC Method.
     If it were based on anything real, I'd explain the underlying mathematics here
     and add references accordingly. These references should be added to the
     ``docs/source/references.bib`` file so that I can 
     cite them like this :footcite:`Blunt2014`.
     
     I would also fill out the sections on how to 
-    setup, run, and save Demo Method calculations; while pydmqmc's Methods should
+    setup, run, and save Demo Method calculations; while pyDMQMC's Methods should
     all have a similar structure, the details can vary and the nuances matter!
 
     Setting up a Demo Simulation

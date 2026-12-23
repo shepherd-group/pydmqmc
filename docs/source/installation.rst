@@ -9,7 +9,7 @@ Installation
 Installing with pip
 -------------------
 
-Stable releases of pydmqmc are available via pip: ::
+Stable releases of pyDMQMC are available via pip: ::
 
     $ pip install pydmqmc
 
@@ -21,7 +21,7 @@ Building from Source
 First, clone the `repository <https://github.com/shepherd-group/pydmqmc>`_: ::
 
     $ git clone https://github.com/shepherd-group/pydmqmc.git
-    $ cd pydmqmc
+    $ cd pyDMQMC
     $ git switch release_alpha
 
 Then, build the Python package. Since this project is in early development,
@@ -34,7 +34,7 @@ it's advisable to build with the ``--editable`` or ``-e`` flag: ::
 Building the Documentation
 **************************
 
-The pydmqmc documentation can be built using `Sphinx <www.sphinx-doc.org>`_.
+The pyDMQMC documentation can be built using `Sphinx <www.sphinx-doc.org>`_.
 To build the documentation locally: ::
 
     $ cd docs

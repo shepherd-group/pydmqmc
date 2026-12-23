@@ -3,7 +3,7 @@
 API Reference
 =============
 
-This section contains pydmqmc's API as separated by submodule.
+This section contains pyDMQMC's API as separated by submodule.
 The "base" listing is not 
 
 .. toctree::
